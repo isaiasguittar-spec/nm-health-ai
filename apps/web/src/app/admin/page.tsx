@@ -1170,49 +1170,49 @@ export default function SuperAdminPage() {
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-[11px]">
-                      <th className="py-3 px-4 font-semibold">Clínica / Especialidade</th>
-                      <th className="py-3 px-4 font-semibold">Diretor Responsável</th>
-                      <th className="py-3 px-4 font-semibold">Canal WhatsApp</th>
-                      <th className="py-3 px-4 font-semibold">Uso (Agregado)</th>
-                      <th className="py-3 px-4 font-semibold">Plano</th>
-                      <th className="py-3 px-4 font-semibold">Mensalidade</th>
-                      <th className="py-3 px-4 font-semibold">Status</th>
-                      <th className="py-3 px-4 font-semibold text-right">Ações</th>
+                      <th className="py-3 px-3.5 font-semibold">Clínica & Diretor</th>
+                      <th className="py-3 px-3 font-semibold">Canal WhatsApp</th>
+                      <th className="py-3 px-3 font-semibold">Uso</th>
+                      <th className="py-3 px-3 font-semibold">Plano & Mensalidade</th>
+                      <th className="py-3 px-3 font-semibold">Status</th>
+                      <th className="py-3 px-3.5 font-semibold text-right">Ações</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {clinics.map((c) => {
                       const busy = updatingClinicId === c.id;
                       return (
-                        <tr key={c.id} className="hover:bg-slate-50/70 transition">
-                          <td className="py-3.5 px-4">
-                            <div className="font-bold text-slate-900">{c.name}</div>
+                        <tr key={c.id} className="hover:bg-slate-50/70 transition align-top">
+                          <td className="py-3.5 px-3.5 max-w-[260px]">
+                            <div className="font-bold text-slate-900 leading-snug">{c.name}</div>
                             <div className="text-[11px] text-slate-500">{c.specialty_focus}</div>
+                            <div className="mt-1.5 pt-1 border-t border-slate-100">
+                              <div className="font-medium text-slate-800 text-[11px]">{c.owner_name || "—"}</div>
+                              <div className="text-[10px] text-slate-500 font-mono truncate" title={c.owner_email || ""}>
+                                {c.owner_email || "—"}
+                              </div>
+                            </div>
                           </td>
-                          <td className="py-3.5 px-4">
-                            <div className="font-medium text-slate-800">{c.owner_name || "—"}</div>
-                            <div className="text-[11px] text-slate-500 font-mono">{c.owner_email || "—"}</div>
-                          </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-3.5 px-3 whitespace-nowrap">
                             <div className="font-mono text-slate-800">{c.whatsapp_phone_display}</div>
-                            <div className="text-[10px] text-slate-500 font-mono">
+                            <div
+                              className="text-[10px] text-slate-500 font-mono max-w-[140px] truncate"
+                              title={c.whatsapp_phone_number_id || ""}
+                            >
                               ID: {c.whatsapp_phone_number_id || "—"}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4">
-                            <div className="flex flex-wrap gap-1.5 text-[11px]">
-                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
+                          <td className="py-3.5 px-3">
+                            <div className="flex flex-col gap-1 text-[11px] items-start">
+                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full whitespace-nowrap">
                                 {c.doctors_count} méd.
                               </span>
-                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
-                                {c.patients_count} pac.
-                              </span>
-                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">
-                                {c.appointments_count} cons.
+                              <span className="bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full whitespace-nowrap">
+                                {c.patients_count} pac. • {c.appointments_count} cons.
                               </span>
                             </div>
                           </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-3.5 px-3 whitespace-nowrap">
                             <select
                               aria-label={`Plano de ${c.name}`}
                               value={c.plan_tier}
@@ -1227,9 +1227,9 @@ export default function SuperAdminPage() {
                               <option value="premium">Premium (R$ 399/méd)</option>
                               <option value="clinica">Clínica (R$ 699 até 4)</option>
                             </select>
-                          </td>
-                          <td className="py-3.5 px-4">
-                            <div className="font-bold text-slate-900">{formatBrl(c.monthly_total_brl || 0)}/mês</div>
+                            <div className="mt-1.5 font-bold text-slate-900">
+                              {formatBrl(c.monthly_total_brl || 0)}/mês
+                            </div>
                             <div className="text-[10px] text-slate-500">
                               {c.extra_doctors_count > 0
                                 ? `${c.included_doctors} base + ${c.extra_doctors_count} extra(s) × ${formatBrl(
@@ -1238,7 +1238,7 @@ export default function SuperAdminPage() {
                                 : `${c.doctors_count}/${c.included_doctors} médico(s) incluso(s)`}
                             </div>
                           </td>
-                          <td className="py-3.5 px-4">
+                          <td className="py-3.5 px-3 whitespace-nowrap">
                             {c.active ? (
                               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -1251,13 +1251,13 @@ export default function SuperAdminPage() {
                               </span>
                             )}
                           </td>
-                          <td className="py-3.5 px-4 text-right">
-                            <div className="inline-flex items-center gap-1.5">
+                          <td className="py-3.5 px-3.5 text-right whitespace-nowrap">
+                            <div className="inline-flex flex-wrap justify-end items-center gap-1.5">
                               <button
                                 type="button"
                                 onClick={() => openWaModal(c)}
                                 title="Vincular número oficial e Meta Phone Number ID desta clínica"
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-200 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-emerald-200 text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition whitespace-nowrap"
                               >
                                 <MessageSquare className="w-3.5 h-3.5" />
                                 WhatsApp
@@ -1265,7 +1265,7 @@ export default function SuperAdminPage() {
                               <button
                                 type="button"
                                 onClick={() => openTeamModal(c)}
-                                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-brand-200 text-brand-800 bg-brand-50 hover:bg-brand-100 transition"
+                                className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border border-brand-200 text-brand-800 bg-brand-50 hover:bg-brand-100 transition whitespace-nowrap"
                               >
                                 <UserPlus className="w-3.5 h-3.5" />
                                 + Equipe
@@ -1274,7 +1274,7 @@ export default function SuperAdminPage() {
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleToggleActive(c)}
-                                className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border transition disabled:opacity-50 ${
+                                className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg border transition whitespace-nowrap disabled:opacity-50 ${
                                   c.active
                                     ? "border-rose-200 text-rose-700 bg-rose-50 hover:bg-rose-100"
                                     : "border-emerald-200 text-emerald-700 bg-emerald-50 hover:bg-emerald-100"
@@ -1299,7 +1299,7 @@ export default function SuperAdminPage() {
                     })}
                     {clinics.length === 0 && !loadingClinics && (
                       <tr>
-                        <td colSpan={8} className="py-8 text-center text-slate-500">
+                        <td colSpan={6} className="py-8 text-center text-slate-500">
                           Nenhuma clínica cadastrada ainda.
                         </td>
                       </tr>
