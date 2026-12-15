@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, ExternalLink, KeyRound, Lock, Mail, Shield, ShieldCheck } from "lucide-react";
 import { api, AuthUser, LoginChallenge, setStoredAdminToken, setStoredToken } from "@/lib/api";
 import MfaSetupBox from "@/components/MfaSetupBox";
+import PwaInstallButton from "@/components/PwaInstallButton";
 
 interface Props {
   onAuthenticated: (user: AuthUser) => void;
@@ -147,6 +148,7 @@ export default function LoginScreen({ onAuthenticated }: Props) {
               </form>
 
               <div className="pt-3 border-t border-slate-100 flex flex-col gap-2 text-center">
+                <PwaInstallButton variant="login" />
                 <p className="text-[11px] text-slate-500">
                   Acesso exclusivo para clínicas contratantes. Deseja contratar o NM Health AI para sua clínica? Fale com
                   o time comercial Network Machine.

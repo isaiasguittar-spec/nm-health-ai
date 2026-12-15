@@ -1,0 +1,43 @@
+{
+  "name": "NM Health AI — Portal Médico & WhatsApp",
+  "short_name": "NM Health AI",
+  "description": "Plataforma WhatsApp-First de produtividade médica: agendamento automático, exames com IA, prontuário, prescrição digital e retorno programado.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#072B3E",
+  "theme_color": "#0B415D",
+  "lang": "pt-BR",
+  "categories": ["medical", "health", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Portal das Clínicas",
+      "short_name": "Clínica",
+      "description": "Abrir agenda, prontuários e atendimento WhatsApp",
+      "url": "/",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Painel Gestor (/admin)",
+      "short_name": "Super Admin",
+      "description": "Abrir gestão comercial SaaS e clínicas",
+      "url": "/admin",
+      "icons": [{ "src": "/icon-192x192.png", "sizes": "192x192" }]
+    }
+  ]
+}

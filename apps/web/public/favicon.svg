@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="NM Health AI">
+  <title>NM Health AI</title>
+  <rect width="512" height="512" rx="112" fill="#0B415D"/>
+  <polyline points="79.21,315.40 125.27,315.40 163.87,205.22 221.14,377.03 267.21,142.97 310.78,314.78 348.13,205.22 382.99,315.40 432.79,315.40" fill="none" stroke="#FFFFFF" stroke-width="24.28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M387.97,133.01 Q394.57,159.40 420.97,166.00 Q394.57,172.60 387.97,198.99 Q381.37,172.60 354.98,166.00 Q381.37,159.40 387.97,133.01 Z" fill="#31D0BB"/>
+</svg>

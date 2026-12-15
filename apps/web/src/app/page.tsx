@@ -36,6 +36,7 @@ import HumanInboxPanel from "@/components/HumanInboxPanel";
 import LoginScreen from "@/components/LoginScreen";
 import PatientChartView from "@/components/PatientChartView";
 import PatientModal from "@/components/PatientModal";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import SettingsPanel from "@/components/SettingsPanel";
 import WhatsAppSimulator from "@/components/WhatsAppSimulator";
 
@@ -272,6 +273,7 @@ export default function HomePage() {
             <MessageSquare className="w-3.5 h-3.5" />
             WhatsApp
           </button>
+          <PwaInstallButton variant="header" />
           <a
             href="/manuais/Manual_Portal_Clinica_NM_Health_AI.pdf"
             download="Manual_Portal_Clinica_NM_Health_AI.pdf"

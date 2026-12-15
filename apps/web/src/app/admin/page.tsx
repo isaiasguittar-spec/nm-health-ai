@@ -42,6 +42,7 @@ import {
   setStoredAdminToken,
 } from "@/lib/api";
 import MfaSetupBox from "@/components/MfaSetupBox";
+import PwaInstallButton from "@/components/PwaInstallButton";
 import SuperAdminsPanel from "@/components/SuperAdminsPanel";
 
 const PLAN_LABELS: Record<string, { label: string; price: string; badge: string }> = {
@@ -844,6 +845,7 @@ export default function SuperAdminPage() {
               <Users className="w-3.5 h-3.5" />
               Administradores
             </button>
+            <PwaInstallButton variant="header" />
             <a
               href="/manuais/Manual_Painel_Admin_NM_Health_AI.pdf"
               download="Manual_Painel_Admin_NM_Health_AI.pdf"
