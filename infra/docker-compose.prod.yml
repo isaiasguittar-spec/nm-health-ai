@@ -1,0 +1,101 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: nm-health-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-health.networkmachine.com.br}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+      - web
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: nm-health-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nmhealth}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env.prod}
+      POSTGRES_DB: ${POSTGRES_DB:-nmhealth}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nmhealth} -d ${POSTGRES_DB:-nmhealth}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    container_name: nm-health-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ../apps/api
+      dockerfile: Dockerfile
+    container_name: nm-health-api
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_SECRET_KEY: ${APP_SECRET_KEY:?Defina APP_SECRET_KEY forte no .env.prod}
+      FRONTEND_BASE_URL: ${FRONTEND_BASE_URL:-https://health.networkmachine.com.br}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://health.networkmachine.com.br}
+      SHOW_DEV_MFA_HINT: ${SHOW_DEV_MFA_HINT:-false}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-nmhealth}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-nmhealth}
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_BACKEND: local
+      LOCAL_STORAGE_DIR: /app/data/private_storage
+      WHATSAPP_MODE: ${WHATSAPP_MODE:-simulator}
+      META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-nm-health-webhook-verify}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_PHONE_NUMBER_ID: ${META_PHONE_NUMBER_ID:-demo-phone-number-id}
+      META_ACCESS_TOKEN: ${META_ACCESS_TOKEN:-}
+      AI_PROVIDER: ${AI_PROVIDER:-heuristic}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    volumes:
+      - api_storage:/app/data/private_storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ../apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://health.networkmachine.com.br}
+    container_name: nm-health-web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://health.networkmachine.com.br}
+    depends_on:
+      - api
+
+volumes:
+  pg_data:
+  redis_data:
+  api_storage:
+  caddy_data:
+  caddy_config:

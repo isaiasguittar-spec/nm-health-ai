@@ -1,0 +1,25 @@
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+.venv/
+apps/api/data/
+
+# Next.js / Node
+node_modules/
+apps/web/.next/
+apps/web/out/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+!infra/.env.prod.example
+infra/.env.prod
+*.db
+*.sqlite*
+*.tar.gz
+*.log
+.DS_Store
+
+# Avoid duplicating 17MB manuals already tracked in apps/web/public/manuais/
+/manuais/
